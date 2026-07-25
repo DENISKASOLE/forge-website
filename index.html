@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge Performance | Online Strength Coaching, Dubai &amp; Worldwide</title>
+<meta name="description" content="Most training is built to look good standing still. This is built to work. Online strength and body composition coaching that starts with an assessment, not a template.">
+<meta property="og:title" content="Forge Performance | Online Coaching">
+<meta property="og:description" content="Most training is built to look good standing still. This is built to work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forgeperformance.online/">
+<link rel="canonical" href="https://forgeperformance.online/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#101013;
+  --panel:#17171B;
+  --panel-2:#1D1D22;
+  --line:#2B2B33;
+  --red:#D42430;
+  --red-hi:#F2333F;
+  --gold:#C8A24B;
+  --white:#F4F4F5;
+  --grey:#8E8E97;
+  --display:'Anton',Impact,sans-serif;
+  --cond:'Barlow Condensed',sans-serif;
+  --body:'Barlow',system-ui,sans-serif;
+  --pad:clamp(1.25rem,5vw,4rem);
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:var(--body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p{margin:0 0 1rem}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:0.94;margin:0}
+.eyebrow{font-family:var(--cond);font-weight:700;font-size:0.875rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);margin:0 0 1.25rem}
+
+/* header */
+.masthead{position:sticky;top:0;z-index:60;background:rgba(16,16,19,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:0.85rem;padding-bottom:0.85rem}
+.wordmark{font-family:var(--display);font-size:clamp(1.25rem,4vw,1.75rem);line-height:1;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;color:var(--white)}
+.wordmark span{color:var(--red)}
+.masthead .cta{font-family:var(--cond);font-weight:700;font-size:0.875rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--white);background:var(--red);padding:0.55rem 1.1rem}
+.masthead .cta:hover{background:var(--red-hi)}
+
+/* section rhythm */
+section{border-top:1px solid var(--line)}
+.pad{padding:clamp(3.5rem,9vw,6.5rem) 0}
+.lead h2{font-size:clamp(2rem,7vw,3.75rem);margin-bottom:1.5rem;max-width:16ch}
+.lead h2 em{font-style:normal;color:var(--red)}
+.lead p{color:var(--grey);max-width:52ch}
+.big{color:var(--white)!important;font-weight:500}
+.rule{width:56px;height:3px;background:var(--red);margin:2rem 0}
+
+/* hero */
+.hero{border-top:none;position:relative;overflow:hidden}
+.hero .bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(120% 85% at 85% 0%, rgba(212,36,48,0.20), transparent 58%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 92px),
+    linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
+}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(4rem,12vw,8rem);padding-bottom:clamp(3.5rem,8vw,6rem)}
+.hero h1{font-size:clamp(2.25rem,7.5vw,4.25rem);max-width:18ch;margin-bottom:1.5rem}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{font-size:clamp(1.0625rem,1rem+0.4vw,1.25rem);color:var(--white);opacity:0.86;max-width:46ch;margin-bottom:2.25rem}
+.hero .micro{font-family:var(--cond);font-weight:600;font-size:0.9375rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey);margin-top:1rem}
+
+.btn{display:inline-block;font-family:var(--cond);font-weight:700;font-size:1.0625rem;letter-spacing:0.13em;text-transform:uppercase;text-decoration:none;padding:1.05rem 2.1rem;border:2px solid var(--red);background:var(--red);color:var(--white);transition:background .18s ease,border-color .18s ease}
+.btn:hover{background:var(--red-hi);border-color:var(--red-hi)}
+
+/* contrast list */
+.cols{display:grid;gap:2rem;margin-top:2.5rem}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr;gap:2.5rem}}
+.col h3{font-family:var(--cond);font-weight:700;font-size:1rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey);margin:0 0 1rem}
+.col.win h3{color:var(--red)}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:0.65rem 0 0.65rem 1.6rem;border-top:1px solid var(--line);position:relative;color:var(--grey)}
+.col li:first-child{border-top:none}
+.col li::before{content:"";position:absolute;left:0;top:1.2rem;width:9px;height:2px;background:var(--line)}
+.col.win li{color:var(--white)}
+.col.win li::before{background:var(--red)}
+.fit-cards .col{background:var(--panel);border:1px solid var(--line);padding:clamp(1.5rem,4vw,2.25rem)}
+.fit-cards .col.win{border-top:3px solid var(--red)}
+.fit-cards .col h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.5rem;letter-spacing:0.01em;color:var(--grey);margin-bottom:1.25rem}
+.fit-cards .col.win h3{color:var(--red)}
+.fit-cards .col li{padding-left:1.9rem;color:var(--white)}
+.fit-cards .col li::before{
+  content:"\203A";position:absolute;left:0;top:0.6rem;
+  width:auto;height:auto;background:none;
+  font-family:var(--cond);font-weight:700;font-size:1.25rem;line-height:1;color:var(--red);
+}
+.fit-cards .col:not(.win) li{color:var(--red)}
+.fit-cards .col:not(.win) li::before{content:"\00D7"}
+
+/* method strip */
+.method{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.5rem}
+@media(min-width:820px){.method{grid-template-columns:repeat(4,1fr)}}
+.m{background:var(--panel);padding:1.75rem 1.4rem}
+.m span{font-family:var(--display);font-size:2rem;color:transparent;-webkit-text-stroke:1.5px var(--red);display:block;line-height:1;margin-bottom:0.6rem}
+.m h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.3rem;color:var(--red);margin:0 0 0.5rem}
+.m p{font-size:0.9375rem;color:var(--grey);margin:0}
+
+/* coach */
+.coach .rule{margin-top:0}
+.coach blockquote{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,4.5vw,2.5rem);line-height:1.02;letter-spacing:0.01em;max-width:20ch}
+.coach blockquote em{font-style:normal;color:var(--red)}
+.coach .by{font-family:var(--cond);font-weight:600;font-size:0.9375rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey);margin-top:1.5rem}
+
+/* final cta */
+.final{text-align:center}
+.final h2{font-size:clamp(2rem,7vw,3.75rem);margin-bottom:1.25rem}
+.final h2 em{font-style:normal;color:var(--red)}
+.final p{color:var(--grey);max-width:46ch;margin:0 auto 2rem}
+.final .micro{font-family:var(--cond);font-weight:600;font-size:0.9375rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey);margin-top:1.25rem}
+
+/* form */
+.enquire{background:var(--panel)}
+.form-grid{display:grid;gap:1.5rem;max-width:620px;margin:2.5rem auto 0;text-align:left}
+@media(min-width:640px){.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}}
+.field{display:flex;flex-direction:column;gap:0.5rem}
+.field label{font-family:var(--cond);font-weight:700;font-size:0.8125rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey)}
+.field input,.field select,.field textarea{font-family:var(--body);font-size:1rem;color:var(--white);background:var(--bg);border:1px solid var(--line);padding:0.85rem 1rem;width:100%;border-radius:0}
+.field select{appearance:none}
+.field select option{background:var(--bg);color:var(--white)}
+.field textarea{resize:vertical;min-height:5.5rem}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.form-submit{background:var(--red);border:2px solid var(--red);color:var(--white);font-family:var(--cond);font-weight:700;font-size:1.0625rem;letter-spacing:0.13em;text-transform:uppercase;padding:1.05rem 2.25rem;cursor:pointer;transition:background .18s ease}
+.form-submit:hover{background:var(--red-hi);border-color:var(--red-hi)}
+.form-submit:disabled{opacity:0.45;cursor:default}
+.form-status{font-family:var(--cond);font-weight:600;font-size:0.9375rem;letter-spacing:0.06em;text-transform:uppercase;min-height:1.4rem}
+.form-status[data-state="error"]{color:var(--red-hi)}
+.form-status[data-state="ok"]{color:var(--gold)}
+.form-alt{font-family:var(--cond);font-weight:600;font-size:0.9375rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey)}
+.form-alt a{color:var(--red-hi)}
+.hp{position:absolute;left:-9999px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:2.5rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer span,footer a{font-family:var(--cond);font-weight:600;font-size:0.875rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey);text-decoration:none}
+footer a:hover{color:var(--white)}
+
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* faq */
+.faq-wrap{max-width:760px}
+.faq{border:1px solid var(--line);margin-top:2.5rem}
+.faq details{border-bottom:1px solid var(--line);background:var(--panel)}
+.faq details:last-child{border-bottom:none}
+.faq summary{list-style:none;cursor:pointer;padding:1.35rem 3rem 1.35rem 1.5rem;position:relative;font-family:var(--cond);font-weight:700;font-size:1.125rem;letter-spacing:0.04em;text-transform:uppercase}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:1.5rem;color:var(--red);line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq summary:hover{color:var(--red)}
+.faq summary:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.faq .answer{padding:0 1.5rem 1.5rem;color:var(--grey)}
+.faq .answer p:last-child{margin-bottom:0}
+
+/* app */
+.app-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.5rem}
+@media(min-width:760px){.app-grid{grid-template-columns:repeat(3,1fr)}}
+.app-cell{background:var(--panel);padding:1.75rem 1.5rem}
+.app-cell h4{font-family:var(--cond);font-weight:700;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin:0 0 0.6rem}
+.app-cell p{font-size:0.9375rem;color:var(--grey);margin:0}
+.app-note{font-family:var(--cond);font-weight:600;font-size:0.9375rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey);margin-top:1.75rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+<script>document.documentElement.className+=' js';</script>
+</head>
+<body id="top">
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Forge <span>Performance</span></a>
+    <a class="cta" href="#apply">Message</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Online coaching, Dubai &amp; worldwide</p>
+    <h1>Most training makes you look strong. <em>This makes you strong.</em></h1>
+    <p class="sub">Online strength and body composition coaching that starts by looking at how you actually move, then builds a programme around your real week. One coach. No templates.</p>
+    <a class="btn" href="https://wa.me/971567088638?text=Hi%20Denis%2C%20I%20saw%20the%20Forge%20Performance%20site%20and%20I%27d%20like%20to%20know%20more%20about%20online%20coaching.">Message me on WhatsApp</a>
+    <p class="micro">Coached personally by Denis. Spaces are limited.</p>
+  </div>
+</section>
+
+<section class="lead pad reveal">
+  <div class="wrap">
+    <p class="eyebrow">The problem</p>
+    <h2>You don't need another <em>workout split</em>.</h2>
+    <p class="big">You've had gym memberships before. You've followed the plans. You might even be training right now.</p>
+    <p>But if you're honest, the week looks like this. You sit for most of it. You train when you can. And when you do get to the gym, it feels like going through the motions with no real carryover to your life. Progress stalls, and you're never quite sure why.</p>
+  </div>
+</section>
+
+<section class="lead pad reveal">
+  <div class="wrap">
+    <p class="eyebrow">The method</p>
+    <h2>Four stages, <em>in order.</em></h2>
+    <p>Most coaching starts at stage three. You get a hard programme before anyone has looked at what you can currently do. This runs in sequence, and you don't move on until the stage before it holds.</p>
+
+    <div class="method">
+      <div class="m"><span>01</span><h4>Assess</h4><p>How you move, your history, your nutrition, your starting point. Nothing gets written until this is done.</p></div>
+      <div class="m"><span>02</span><h4>Heat</h4><p>Build the capacity to train hard before you train hard. The least glamorous stage, and the one that decides the result.</p></div>
+      <div class="m"><span>03</span><h4>Hammer</h4><p>Real load, matched to nutrition targets. Where visible change happens, measured against your own baseline.</p></div>
+      <div class="m"><span>04</span><h4>Temper</h4><p>Hold it. Training becomes something you can run yourself, at a volume you can sustain for good.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lead pad reveal">
+  <div class="wrap">
+    <p class="eyebrow">The system</p>
+    <h2>Your training lives <em>in one app.</em></h2>
+    <p>The coaching runs through an app I built specifically for my clients. Not a spreadsheet, not a group chat with a plan pasted in. Everything in one place, on your phone, wherever you train.</p>
+
+    <div class="app-grid">
+      <div class="app-cell">
+        <h4>Every session, laid out</h4>
+        <p>Your programme with sets, reps and target weights, plus a video demo for anything you haven't done before. Tick each set as you go.</p>
+      </div>
+      <div class="app-cell">
+        <h4>Your numbers, tracked</h4>
+        <p>Every lift logged over time, so progress is something you can see rather than guess at. Your baseline is always there to measure against.</p>
+      </div>
+      <div class="app-cell">
+        <h4>Me, in your pocket</h4>
+        <p>Send form videos, get them back with notes. Check-ins, adjustments and messages all run through the same app, so nothing gets lost.</p>
+      </div>
+    </div>
+
+    <p class="app-note">Included with coaching. Nothing extra to buy or download separately.</p>
+  </div>
+</section>
+
+<section class="coach lead pad reveal">
+  <div class="wrap">
+    <p class="eyebrow">Your coach</p>
+    <div class="rule"></div>
+    <blockquote>Most online coaching is a <em>template with your name on it.</em></blockquote>
+    <p class="by" style="margin-top:2rem">Denis, Forge Performance</p>
+    <p style="margin-top:1.5rem">You've seen the model. An influencer sells the same PDF to five hundred people. A questionnaire spits out a plan nobody looks at again. A "coach" who is really an autoresponder, until you have a question and the replies stop. You are a subscriber, not a client.</p>
+    <p>That is not this. There is one coach, and it is me. I write every programme, read every check-in and review every form video myself. No junior staff, no copy-paste, no plan you've secretly been sharing with strangers. That is the whole reason I cap how many people I take on, because attention doesn't scale and I'm not going to pretend it does.</p>
+    <p>I've coached hundreds of people over more than ten years. Long enough to know that the plan has to fit your life, or it doesn't last. That's the whole method in one sentence, and it's why the assessment comes before anything else.</p>
+  </div>
+</section>
+
+<section class="lead pad reveal">
+  <div class="wrap">
+    <p class="eyebrow">Fit</p>
+    <h2>Who this <em>is for.</em></h2>
+    <p>I take a limited number of clients so each one gets real attention. That means being honest about who it suits, and who it doesn't.</p>
+
+    <div class="cols fit-cards">
+      <div class="col win">
+        <h3>A good fit</h3>
+        <ul>
+          <li>You have access to a gym or a reasonable home setup</li>
+          <li>You can commit to three sessions most weeks</li>
+          <li>You want to understand why you're doing something, not just be told</li>
+          <li>You'll log your sessions honestly, including the bad ones</li>
+          <li>You're playing a long game. Months, not a two week transformation</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Not a fit</h3>
+        <ul>
+          <li>You want a plan sent over with no involvement from either of us</li>
+          <li>You're after rapid weight loss above everything else</li>
+          <li>You're managing an injury or condition that needs medical clearance first</li>
+          <li>You want someone to agree with you rather than coach you</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lead pad reveal">
+  <div class="wrap faq-wrap">
+    <p class="eyebrow">Questions</p>
+    <h2>Before you <em>ask me.</em></h2>
+    <p>The things people message about most. If yours isn't here, send it over and I'll answer it.</p>
+
+    <div class="faq">
+      <details>
+        <summary>How much time does this take?</summary>
+        <div class="answer"><p>Most clients train three times a week, around an hour a session. If that genuinely isn't available, tell me and I'll say honestly whether it's worth starting now or waiting.</p></div>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <div class="answer"><p>Coaching is monthly, and the figure depends on how much contact you want. I'll quote you after we talk rather than post a price here, because quoting before I know your situation is how people end up paying for something that doesn't suit them. No lock-in contracts.</p></div>
+      </details>
+      <details>
+        <summary>I'm a complete beginner. Is that a problem?</summary>
+        <div class="answer"><p>The opposite. Beginners make the fastest progress because everything is new stimulus and there are no bad habits to unpick. The first weeks teach you the lifts properly so you're not guessing.</p></div>
+      </details>
+      <details>
+        <summary>How is this different from an app or a downloaded plan?</summary>
+        <div class="answer"><p>An app gives everyone the same programme and never changes it based on how you responded. I write yours after seeing you move, then rewrite it as your numbers change. You also have someone who notices when you go quiet, which no app has solved.</p></div>
+      </details>
+      <details>
+        <summary>What equipment do I need?</summary>
+        <div class="answer"><p>A gym is ideal. A home setup with adjustable dumbbells and a bench works. Bands and bodyweight only is possible but slower, and I'll tell you that up front rather than after you've paid.</p></div>
+      </details>
+      <details>
+        <summary>Do I have to follow a strict diet?</summary>
+        <div class="answer"><p>No. You get targets, not a menu. Nothing is banned, because plans that ban foods get abandoned. If you eat out four nights a week, we build around that.</p></div>
+      </details>
+      <details>
+        <summary>What if I travel a lot?</summary>
+        <div class="answer"><p>Common, especially with Dubai clients. You get alternatives for every session, and travel weeks get planned rather than written off.</p></div>
+      </details>
+      <details>
+        <summary>Can I stop whenever I want?</summary>
+        <div class="answer"><p>Yes. Month to month, cancel with notice. I'd rather you stay because it's working than because you signed something.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="apply" class="enquire final pad reveal">
+  <div class="wrap">
+    <p class="eyebrow">Start here</p>
+    <h2>You need a system, <em>not another guess.</em></h2>
+    <p>If you're still doing random workouts and hoping something clicks, it won't. Send me a message and tell me where you're at. I'll tell you honestly whether this fits, including if it doesn't.</p>
+    <a class="btn" href="https://wa.me/971567088638?text=Hi%20Denis%2C%20I%20saw%20the%20Forge%20Performance%20site%20and%20I%27d%20like%20to%20know%20more%20about%20online%20coaching.">Message me on WhatsApp</a>
+    <p class="micro">No pressure, no hard sell. Just a clear read on where you are and where you want to be.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Forge Performance. All rights reserved.</span>
+    <span><a href="https://wa.me/971567088638">WhatsApp</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){el.classList.add('in');});return;
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
