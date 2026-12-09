@@ -161,10 +161,11 @@ img.ph{object-fit:cover;width:100%;height:100%}
 .row .copy p{max-width:44ch}
 .row .copy .btn{margin-top:1rem}
 
+.row .media img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .row .media.natural{aspect-ratio:auto;align-self:stretch}
 .row .media.natural img{display:block;width:100%;height:100%;object-fit:cover}
 /* overlay: macro circles */
-.macros{position:absolute;right:6%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:12px}
+.macros{position:absolute;right:3%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:12px}
 .macro{width:clamp(78px,10vw,112px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,0.9);background:rgba(21,20,19,0.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .macro small{font-family:var(--narrow);font-weight:600;font-size:0.6875rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:.3rem}
 .macro b{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:600}
@@ -424,8 +425,14 @@ footer a:hover{color:var(--red)}
       </div>
     </div>
     <div class="row">
-      <div class="media natural">
-        <img src="images/nutrition-bowl.jpg" alt="High protein meal bowl with protein, fats and carbs shown" width="796" height="970" loading="lazy">
+      <div class="media">
+        <img class="cover" src="images/nutrition-plate.jpg" alt="Balanced meal bowl with rice, chickpeas, avocado and vegetables" width="1200" height="800" loading="lazy">
+        <!-- Update the macro numbers to match the meal -->
+        <div class="macros" aria-hidden="true">
+          <div class="macro"><small>Protein</small><b>41g</b></div>
+          <div class="macro"><small>Fats</small><b>17g</b></div>
+          <div class="macro"><small>Carbs</small><b>19g</b></div>
+        </div>
       </div>
       <div class="copy">
         <h3>Nutrition, built around you</h3>
