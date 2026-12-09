@@ -161,6 +161,8 @@ img.ph{object-fit:cover;width:100%;height:100%}
 .row .copy p{max-width:44ch}
 .row .copy .btn{margin-top:1rem}
 
+.row .media.natural{aspect-ratio:auto;align-self:stretch}
+.row .media.natural img{display:block;width:100%;height:100%;object-fit:cover}
 /* overlay: macro circles */
 .macros{position:absolute;right:6%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:12px}
 .macro{width:clamp(78px,10vw,112px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,0.9);background:rgba(21,20,19,0.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
@@ -422,14 +424,8 @@ footer a:hover{color:var(--red)}
       </div>
     </div>
     <div class="row">
-      <div class="media">
-        <!-- Replace with your own meal photo. Update the macro numbers to match the meal. -->
-        <div class="ph" style="justify-content:flex-start"><span class="lbl"><b>Photo</b>Your own high protein meal bowl, shot from above</span></div>
-        <div class="macros" aria-hidden="true">
-          <div class="macro"><small>Protein</small><b>45g</b></div>
-          <div class="macro"><small>Fats</small><b>15g</b></div>
-          <div class="macro"><small>Carbs</small><b>30g</b></div>
-        </div>
+      <div class="media natural">
+        <img src="images/nutrition-bowl.jpg" alt="High protein meal bowl with protein, fats and carbs shown" width="796" height="970" loading="lazy">
       </div>
       <div class="copy">
         <h3>Nutrition, built around you</h3>
@@ -438,17 +434,8 @@ footer a:hover{color:var(--red)}
       </div>
     </div>
     <div class="row flip">
-      <div class="media">
-        <!-- Replace with your own close-up training photo. -->
-        <div class="ph bottom"><span class="lbl"><b>Photo</b>Close up of a client's back or shoulders after training</span></div>
-        <div class="bf" aria-hidden="true">
-          <svg viewBox="0 0 300 300">
-            <polyline points="40,95 100,135 150,190 205,225 255,240" fill="none" stroke="#fff" stroke-width="1.6"/>
-            <g fill="#fff"><circle cx="40" cy="95" r="3.2"/><circle cx="100" cy="135" r="3.2"/><circle cx="150" cy="190" r="3.2"/><circle cx="205" cy="225" r="3.2"/><circle cx="255" cy="240" r="3.2"/></g>
-            <text x="28" y="82">START</text><text x="88" y="122">WK 3</text><text x="138" y="210">WK 6</text><text x="193" y="245">WK 9</text><text x="236" y="260">WK 12</text>
-            <text x="196" y="150">BODY FAT %</text>
-          </svg>
-        </div>
+      <div class="media natural">
+        <img src="images/results-body-fat.jpg" alt="Body fat percentage dropping over time, shown over a lean back" width="1000" height="1000" loading="lazy">
       </div>
       <div class="copy">
         <h3>Results you can measure</h3>
