@@ -104,7 +104,10 @@ h3{font-size:clamp(1.6rem,3.2vw,2.5rem);margin-bottom:1rem}
 .ph .lbl b{display:block;color:var(--red);font-size:0.75rem;letter-spacing:0.18em;margin-bottom:.25rem}
 .ph.dark{background:#2A2827}
 .ph.dark::before{background:repeating-linear-gradient(135deg,rgba(255,255,255,0.05) 0 14px,transparent 14px 28px)}
-img.ph{object-fit:cover;width:100%;height:100%}
+img.ph{object-fit:cover;width:100%;height:100%;display:block}
+.goal img.ph,.place img.ph{height:auto}
+.msplit img.ph{height:480px}
+@media(min-width:900px){.msplit img.ph{height:0;min-height:100%}}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:60;background:var(--white);box-shadow:0 1px 0 rgba(21,20,19,0.08)}
@@ -360,7 +363,7 @@ footer a:hover{color:var(--red)}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="ph dark" aria-hidden="true"><span class="lbl"><b>Photo</b>Hero: you coaching a client mid-lift, wide landscape. Shown in black and white.</span></div>
+  <img class="ph" src="images/hero-split-squat-cue.jpg" alt="" style="object-position:60% 22%">
   <div class="shade" aria-hidden="true"></div>
   <div class="wrap">
     <p class="brand">Coach Denis</p>
@@ -396,7 +399,7 @@ footer a:hover{color:var(--red)}
         <div><strong>3x</strong><span>Sessions a week</span></div>
       </div>
     </div>
-    <div class="ph"><span class="lbl"><b>Photo</b>You and a client close up, mid-set, talking through a lift</span></div>
+    <img class="ph" src="images/coaching-split-squat.jpg" alt="Coach Denis supporting a client through a split squat" loading="lazy" style="object-position:50% 2%">
   </div>
 </section>
 
@@ -405,7 +408,7 @@ footer a:hover{color:var(--red)}
   <div class="rows">
     <div class="row">
       <div class="media round">
-        <div class="ph"><span class="lbl"><b>Photo</b>Client training on a machine, shot from behind, room for the focus ring</span></div>
+        <img class="ph" src="images/coaching-leg-curl.jpg" alt="Coach Denis watching a client on the leg curl" loading="lazy" style="object-position:50% 60%">
         <div class="ring" aria-hidden="true"></div>
       </div>
       <div class="copy">
@@ -416,7 +419,7 @@ footer a:hover{color:var(--red)}
     </div>
     <div class="row flip">
       <div class="media round">
-        <div class="ph"><span class="lbl"><b>Photo</b>You coaching a client on a dumbbell lift, close crop</span></div>
+        <img class="ph" src="images/strength-leg-press.jpg" alt="Coach Denis guiding a client on the leg press" loading="lazy" style="object-position:50% 45%">
       </div>
       <div class="copy">
         <h3>Precision strength training</h3>
@@ -467,19 +470,19 @@ footer a:hover{color:var(--red)}
     </div>
     <div class="goals">
       <div class="goal">
-        <div class="ph"><span class="lbl"><b>Photo</b>Client on a cable or pulldown</span></div>
+        <img class="ph" src="images/goal-lose-fat.jpg" alt="Client on the shoulder press" loading="lazy" style="object-position:50% 35%">
         <div class="body"><h4>Lose fat</h4><p>Lose body fat while keeping your muscle. Measured and visible every few weeks.</p><a class="btn" href="#enquire" data-goal="Lose fat">Learn more</a></div>
       </div>
       <div class="goal">
-        <div class="ph"><span class="lbl"><b>Photo</b>You handing a client a dumbbell</span></div>
+        <img class="ph" src="images/goal-build-muscle.jpg" alt="Client on the incline press" loading="lazy" style="object-position:50% 30%">
         <div class="body"><h4>Build muscle</h4><p>Add size and shape with programming that moves forward every block.</p><a class="btn" href="#enquire" data-goal="Build muscle">Learn more</a></div>
       </div>
       <div class="goal">
-        <div class="ph"><span class="lbl"><b>Photo</b>Client on a heavy compound lift</span></div>
+        <img class="ph" src="images/goal-get-stronger.jpg" alt="Client on the leg press with Coach Denis" loading="lazy" style="object-position:50% 40%">
         <div class="body"><h4>Get stronger</h4><p>Lift more with better technique, and feel the difference in everyday life.</p><a class="btn" href="#enquire" data-goal="Get stronger">Learn more</a></div>
       </div>
       <div class="goal">
-        <div class="ph"><span class="lbl"><b>Photo</b>You cueing a client on the floor</span></div>
+        <img class="ph" src="images/goal-improve-health.jpg" alt="Coach Denis cueing a client on the leg press" loading="lazy" style="object-position:30% 60%">
         <div class="body"><h4>Improve health</h4><p>More energy, better sleep and a body that keeps up with your life for years.</p><a class="btn" href="#enquire" data-goal="Improve health">Learn more</a></div>
       </div>
     </div>
@@ -730,7 +733,7 @@ footer a:hover{color:var(--red)}
     </div>
     <div class="where">
       <div class="place">
-        <div class="ph"><span class="lbl"><b>Photo</b>The gym where you train clients</span></div>
+        <img class="ph" src="images/gym-dubai.jpg" alt="The gym in Dubai where Coach Denis trains clients" loading="lazy">
         <div class="body"><h4>In person, Dubai</h4><p>[Gym name and area]. Private, semi-private and buddy sessions.</p></div>
       </div>
       <div class="place">
