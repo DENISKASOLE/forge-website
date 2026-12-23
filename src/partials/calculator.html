@@ -1,0 +1,48 @@
+<!-- CALCULATOR -->
+<section id="calculator" class="section">
+  <div class="wrap duo">
+    <div>
+      <span class="tag">Free calculator</span>
+      <h1>How much should you eat?</h1>
+      <p class="lead">Get a starting estimate for your daily calories, protein, fats and carbs. It takes about 30 seconds and nothing is saved.</p>
+      <p>The numbers come from the Mifflin-St Jeor formula, a common way to estimate energy needs. Your real plan starts with your assessment.</p>
+    </div>
+    <div class="calc">
+      <form id="calc-form" class="form" novalidate>
+        <fieldset class="field"><legend>Sex</legend><div class="chips">
+          <label><input type="radio" name="sex" value="m" checked><span>Male</span></label>
+          <label><input type="radio" name="sex" value="f"><span>Female</span></label>
+        </div></fieldset>
+        <div class="three">
+          <div class="field"><label for="c-age">Age</label><input id="c-age" name="age" type="number" inputmode="numeric" min="18" max="85" step="any" required></div>
+          <div class="field"><label for="c-h">Height (cm)</label><input id="c-h" name="height" type="number" inputmode="decimal" min="130" max="220" step="any" required></div>
+          <div class="field"><label for="c-w">Weight (kg)</label><input id="c-w" name="weight" type="number" inputmode="decimal" min="40" max="250" step="any" required></div>
+        </div>
+        <div class="field"><label for="c-act">Your week</label><select id="c-act" name="activity">
+          <option value="1.2">Mostly sitting, little exercise</option>
+          <option value="1.375" selected>Training 1 to 3 times a week</option>
+          <option value="1.55">Training 3 to 5 times a week</option>
+          <option value="1.725">Hard training most days</option>
+        </select></div>
+        <fieldset class="field"><legend>Your goal</legend><div class="chips">
+          <label><input type="radio" name="aim" value="Lose fat" checked><span>Lose fat</span></label>
+          <label><input type="radio" name="aim" value="Maintain"><span>Maintain</span></label>
+          <label><input type="radio" name="aim" value="Build muscle"><span>Build muscle</span></label>
+        </div></fieldset>
+        <button class="btn solid" type="submit">Show my numbers</button>
+        <p class="err" id="calc-err" role="alert"></p>
+      </form>
+      <div class="result" id="calc-out" tabindex="-1" hidden>
+        <div id="r-nums"><p class="kcal"><strong id="r-kcal"></strong> calories a day</p>
+        <div class="mac">
+          <div><strong id="r-p"></strong><span>Protein</span></div>
+          <div><strong id="r-f"></strong><span>Fats</span></div>
+          <div><strong id="r-c"></strong><span>Carbs</span></div>
+        </div></div>
+        <p id="r-note"></p>
+        <a class="btn white" id="r-send" href="https://wa.me/971567088638"><span id="r-label">Send me these numbers</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <p class="disclaimer">An estimate for healthy adults. Speak to your doctor first if you are pregnant, breastfeeding, have a medical condition or have had an eating disorder.</p>
+    </div>
+  </div>
+</section>
