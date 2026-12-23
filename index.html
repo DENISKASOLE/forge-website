@@ -54,6 +54,12 @@
    "makesOffer": [
     {
      "@type": "Offer",
+     "name": "First private or semi private session",
+     "price": "0",
+     "priceCurrency": "AED"
+    },
+    {
+     "@type": "Offer",
      "name": "Private coaching, 12 sessions",
      "price": "1800",
      "priceCurrency": "AED"
@@ -80,12 +86,14 @@
     {
      "@type": "Offer",
      "name": "Online coaching, 3 months",
+     "description": "Total for 3 months",
      "price": "500",
      "priceCurrency": "AED"
     },
     {
      "@type": "Offer",
      "name": "Online coaching, 6 months",
+     "description": "Total for 6 months",
      "price": "1000",
      "priceCurrency": "AED"
     }
@@ -597,6 +605,51 @@ footer a:hover{color:#FF7A83}
  .timeline div{grid-template-columns:1fr}
  .fgrid{grid-template-columns:1.4fr 1fr 1fr}
 }
+/* second pass */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.tag:not(.light){color:#B00E25;border-color:#B00E25}
+.how{list-style:none;counter-reset:h;margin:0 0 2rem;padding:0;border-top:1px solid var(--line)}
+.how li{counter-increment:h;display:grid;grid-template-columns:3rem 1fr;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.how li::before{content:counter(h);grid-row:1/3;font-weight:700;font-size:2rem;line-height:1;color:var(--red)}
+.how h3{font-size:1.35rem;margin-bottom:.3rem}.how p{margin:0}
+.first .gym,#first .gym{height:auto;aspect-ratio:4/3}
+.cap{margin:1rem 0 0}
+#coach .btn{margin-top:.75rem}
+.weekgrid{display:grid;gap:3rem;margin-top:2.5rem}
+.timeline div::before{border-color:var(--stone)}
+.appbox{background:var(--white);border-radius:22px;padding:2rem;display:grid;gap:1.5rem;align-content:center}
+.appbox h3{font-size:1.5rem;margin-bottom:.6rem}.appbox p{margin:0}
+.appbox .phonefig figcaption{margin-top:.6rem}
+.cards.two .price span{display:block;font-size:1rem;font-weight:600;letter-spacing:0;margin-top:.5rem}
+.twop,.twob{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.twob .btn{padding-left:.5rem;padding-right:.5rem;font-size:.9375rem}
+.frow{display:grid;gap:1.25rem}
+.field [aria-invalid=true]{border:2px solid #B00E25}
+.more summary{cursor:pointer;font-weight:600;padding:.75rem 0}
+.more .form{padding:.5rem 0 0!important;background:none!important}
+.dcta{padding:1.25rem var(--pad)}.drawer .dcta a{display:flex;border:0;color:var(--white)}
+.toggle button{min-height:44px}
+footer li{margin:0}footer li a{display:inline-block;padding:.55rem 0}
+@media(min-width:900px){.cards.two{grid-template-columns:1fr 1fr}.weekgrid{grid-template-columns:1.25fr 1fr;gap:4rem;align-items:start}}
+@media(min-width:700px) and (max-width:899px){.cards.two{grid-template-columns:1fr 1fr}.appbox{grid-template-columns:300px 1fr;align-items:center}.timeline div{grid-template-columns:8rem 1fr}}
+@media(max-width:699px){
+ .rows{grid-auto-flow:column;grid-auto-columns:min(82%,330px);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2.5rem var(--pad) 2rem;scroll-padding:0 var(--pad)}
+ .row{scroll-snap-align:start;background:var(--white);border-radius:22px;overflow:hidden;align-content:start}
+ .row .media,.row .media.natural{aspect-ratio:1/1}
+ .row .media .ph{border-radius:0!important}
+ .row .copy{padding:1.5rem}.row .copy h3{font-size:1.4rem;margin-bottom:.6rem}
+ .msplit img.ph{height:360px}
+ .split{gap:2rem}
+}
+h1,h2{text-wrap:balance}
+.hero h1{font-size:clamp(2.5rem,6vw,5.25rem);max-width:15ch}
+.twop,.twob{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frow{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.frow{grid-template-columns:1fr 1fr}}
+@media(max-width:899px){.twob{grid-template-columns:1fr}}
+@media(max-width:699px){.row .copy .btn{display:none}.hero .wrap{padding-top:13rem}.trust{margin-top:1.5rem}}
+@media(max-width:699px) and (max-height:700px){.hero .wrap{padding-top:8rem}}
+.field input[aria-invalid=true]:focus{border-color:#B00E25}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
@@ -607,8 +660,8 @@ footer a:hover{color:#FF7A83}
   <div class="wrap">
     <a class="wordmark" href="#top">Coach Denis</a>
     <ul>
-      <li><a href="#coaching">Personal training</a></li>
-      <li><a href="#method">Method</a></li>
+      <li><a href="#coach">About</a></li>
+      <li><a href="#week">How it works</a></li>
       <li><a href="#calculator">Calculator</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -619,11 +672,13 @@ footer a:hover{color:#FF7A83}
     </div>
   </div>
   <nav class="drawer" id="drawer" aria-label="Menu">
-    <a href="#coaching">Personal training</a>
-    <a href="#method">Method</a>
+    <a href="#first">Free first session</a>
+    <a href="#coach">About Denis</a>
+    <a href="#week">How it works</a>
     <a href="#calculator">Calculator</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
+    <div class="dcta"><a class="btn solid" href="#enquire">Book free session</a></div>
   </nav>
 </header>
 
@@ -635,30 +690,51 @@ footer a:hover{color:#FF7A83}
   <div class="shade" aria-hidden="true"></div>
   <div class="wrap">
     <p class="brand">Coach Denis</p>
-    <h1>Personal training that delivers.</h1>
-    <p class="sub">One-on-one coaching at your home gym or a gym nearby in Dubai, with a training and nutrition plan built for you. Online coaching wherever you are.</p>
+    <h1>Personal training in Dubai that comes to you.</h1>
+    <p class="sub">I'm Denis. I train you at your home gym or a gym nearby, and write your training and nutrition plan myself. Online coaching wherever you are.</p>
     <div class="ctas">
       <a class="btn white" href="#enquire">Book your free first session <span class="arr" aria-hidden="true">&rarr;</span></a>
       <a class="btn outline-light" href="#pricing">See prices</a>
     </div>
     <ul class="trust">
+      <li>Coached by me, every session</li>
       <li>REPs UAE registered</li>
       <li>5 years experience</li>
-      <li>Coached by me, every session</li>
     </ul>
   </div>
 </section>
 
-<!-- INTRO -->
-<section class="section bg-white reveal">
-  <div class="wrap duo">
+<!-- FREE FIRST SESSION -->
+<section id="first" class="section bg-white reveal">
+  <div class="wrap split">
     <div>
-      <span class="tag">More than a session</span>
-      <h2>A complete coaching system, run by one coach.</h2>
+      <span class="tag">No cost, no commitment</span>
+      <h2>Your first session is free.</h2>
+      <ol class="how">
+        <li><h3>We talk about your goal</h3><p>Your week, your training history and any old injuries.</p></li>
+        <li><h3>I look at how you move</h3><p>So your training starts at the right level for you.</p></li>
+        <li><h3>You decide if you want to continue</h3><p>Pick a package only when you're ready.</p></li>
+      </ol>
+      <a class="btn solid" href="#enquire">Book your free first session <span class="arr" aria-hidden="true">&rarr;</span></a>
     </div>
-    <div class="side">
-      <p class="lead">Three hours a week in the gym only works if the rest of the week supports it. I write your training, build your nutrition plan and check your progress every week, so you always know what to do next.</p>
-      <a class="btn" href="#week">See how a week works <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <div>
+      <img class="gym" src="images/gym-dubai-1206.webp" srcset="images/gym-dubai-480.webp 480w, images/gym-dubai-800.webp 800w, images/gym-dubai-1206.webp 1206w" sizes="(min-width:900px) 48vw, 90vw" width="1206" height="637" alt="Coach Denis training in a Dubai gym" loading="lazy" decoding="async">
+      <p class="cap"><strong>At your home gym or a gym nearby.</strong> Tell me your area and I'll suggest the easiest place to train.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COACH -->
+<section id="coach" class="section reveal">
+  <div class="wrap split">
+    <img class="portrait" src="images/coach-denis-800.webp" srcset="images/coach-denis-480.webp 480w, images/coach-denis-800.webp 800w" sizes="(min-width:900px) 45vw, 90vw" width="800" height="1000" alt="Coach Denis in the gym" loading="lazy" decoding="async">
+    <div>
+      <span class="tag">Your coach</span>
+      <h2>Hi, I'm Denis.</h2>
+      <p class="lead">I'm a REPs UAE registered personal trainer based in Dubai, with five years of experience.</p>
+      <p>I work alone. I write every plan, coach every session and read every check-in myself. The person you meet in your free session is the person who trains you every time.</p>
+      <p>Bring me your goal, your calendar and your old injuries. We start from where you are today and build from there.</p>
+      <a class="btn" href="#week">See how coaching works</a>
     </div>
   </div>
 </section>
@@ -667,13 +743,8 @@ footer a:hover{color:#FF7A83}
 <section class="band reveal">
   <div class="msplit">
     <div class="txt">
-      <h2><span class="hot">Proven training,</span> built around your body.</h2>
+      <h2><span class="hot">Training built</span> around your body and your week.</h2>
       <p class="lead">Get strong, lose belly fat and have the energy to keep up with life again. Your plan accounts for old injuries, long desk days and the hours you actually have free.</p>
-      <div class="stats">
-        <div><strong>5</strong><span>Years experience</span></div>
-        <div><strong>10+</strong><span>Progress metrics tracked</span></div>
-        <div><strong>3x</strong><span>Sessions a week</span></div>
-      </div>
     </div>
     <img class="ph" src="images/coaching-split-squat-1056.webp" srcset="images/coaching-split-squat-480.webp 480w, images/coaching-split-squat-800.webp 800w, images/coaching-split-squat-1056.webp 1056w" sizes="(min-width:900px) 48vw, 100vw" width="1056" height="1740" alt="Coach Denis supporting a client through a split squat" style="object-position:50% 2%" loading="lazy" decoding="async">
   </div>
@@ -685,12 +756,10 @@ footer a:hover{color:#FF7A83}
     <div class="row">
       <div class="media round">
         <img class="ph" src="images/coaching-leg-curl-996.webp" srcset="images/coaching-leg-curl-480.webp 480w, images/coaching-leg-curl-800.webp 800w, images/coaching-leg-curl-996.webp 996w" sizes="(min-width:900px) 50vw, 100vw" width="996" height="1780" alt="Coach Denis watching a client on the leg curl" style="object-position:50% 60%" loading="lazy" decoding="async">
-        <div class="ring" aria-hidden="true"></div>
       </div>
       <div class="copy">
-        <h3>Expert coaching and accountability</h3>
-        <p>I watch every rep and correct your form on the spot. Between sessions I keep you on track with your meals, your training and your goals.</p>
-        <a class="btn" href="#method">See my method</a>
+        <h3>I watch every rep</h3>
+        <p>I correct your form on the spot, so every set does its job. Between sessions I keep you on track with your meals and your training.</p>
       </div>
     </div>
     <div class="row flip">
@@ -698,9 +767,8 @@ footer a:hover{color:#FF7A83}
         <img class="ph" src="images/strength-leg-press-1100.webp" srcset="images/strength-leg-press-480.webp 480w, images/strength-leg-press-800.webp 800w, images/strength-leg-press-1100.webp 1100w" sizes="(min-width:900px) 50vw, 100vw" width="1100" height="1540" alt="Coach Denis guiding a client on the leg press" style="object-position:50% 45%" loading="lazy" decoding="async">
       </div>
       <div class="copy">
-        <h3>Precision strength training</h3>
-        <p>Every session is planned before you walk in. The weight goes up when your technique is ready for it, so you keep progressing and stay safe.</p>
-        <a class="btn" href="#pricing">See packages</a>
+        <h3>Every session is planned</h3>
+        <p>You walk in and the work is ready. The weight goes up when your technique is ready for it, so you keep progressing and stay safe.</p>
       </div>
     </div>
     <div class="row">
@@ -715,7 +783,7 @@ footer a:hover{color:#FF7A83}
       </div>
       <div class="copy">
         <h3>A nutrition plan for real life</h3>
-        <p>Your nutrition plan fits life in Dubai, brunches included. You log your meals in my private coaching app and I send you feedback.</p>
+        <p>Your nutrition plan is built around food you already like and the way you live in Dubai. You log your meals and I send you feedback.</p>
         <a class="btn" href="#calculator">Estimate your numbers</a>
       </div>
     </div>
@@ -725,8 +793,7 @@ footer a:hover{color:#FF7A83}
       </div>
       <div class="copy">
         <h3>Results you can measure</h3>
-        <p>I review more than 10 progress metrics with you and adjust your plan every week. You can open the app at any time and see how far you have come.</p>
-        <a class="btn" href="#app">See what I track</a>
+        <p>I track more than 10 metrics, including your weight, body fat and best lifts. You can open the app at any time and see how far you have come.</p>
       </div>
     </div>
   </div>
@@ -765,36 +832,14 @@ footer a:hover{color:#FF7A83}
   </div>
 </section>
 
-<!-- METHOD -->
-<section id="method" class="section reveal">
+<!-- HOW IT WORKS + APP -->
+<section id="week" class="section reveal">
   <div class="wrap">
     <div class="duo">
-      <div>
-        <span class="tag">My method</span>
-        <h2>Four steps, in person or online.</h2>
-      </div>
-      <div class="side">
-        <p class="lead">Every client goes through the same process, whether we train together in Dubai or you follow my plan from another country.</p>
-      </div>
+      <div><span class="tag">How it works</span><h2>What coaching with me looks like.</h2></div>
+      <div class="side"><p class="lead">This is private coaching. Semi private follows the same rhythm in a small group.</p></div>
     </div>
-    <ol class="steps">
-      <li class="step"><p class="n">01</p><h3>Assess</h3><p>I look at your strength, mobility, posture and old injuries, and we agree on your goal.</p></li>
-      <li class="step"><p class="n">02</p><h3>Plan</h3><p>I write your training and nutrition plan for your body and your week, and load it into my private coaching app.</p></li>
-      <li class="step"><p class="n">03</p><h3>Coach</h3><p>In person, I coach every set. Online, you send me form videos and I send back corrections.</p></li>
-      <li class="step"><p class="n">04</p><h3>Measure</h3><p>We compare your numbers with day one, and I adjust the plan as you improve.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- WEEK -->
-<section id="week" class="section bg-white reveal">
-  <div class="wrap duo">
-    <div class="stick">
-      <span class="tag">How it works</span>
-      <h2>What coaching with me looks like.</h2>
-      <p class="lead">This is private coaching from your first day. Semi private follows the same rhythm in a small group.</p>
-      <a class="btn solid" href="#enquire">Book your free first session <span class="arr" aria-hidden="true">&rarr;</span></a>
-    </div>
+    <div class="weekgrid">
     <dl class="timeline">
       <div><dt>Day 1</dt><dd>I assess your strength, mobility, posture and old injuries, then build your training and nutrition plan.</dd></div>
       <div><dt>3x a week</dt><dd>Hands-on form coaching at times that fit your work, family and travel.</dd></div>
@@ -802,54 +847,28 @@ footer a:hover{color:#FF7A83}
       <div><dt>Every week</dt><dd>You check in with me. I review your progress metrics and adjust your plan.</dd></div>
       <div><dt>Anytime</dt><dd>I keep you accountable, so you stay on track with your meals, training and goals.</dd></div>
     </dl>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
-<section id="calculator" class="section reveal">
-  <div class="wrap duo">
-    <div>
-      <span class="tag">Free calculator</span>
-      <h2>How much should you eat?</h2>
-      <p class="lead">Get a starting estimate for your daily calories, protein, fats and carbs. It takes about 30 seconds and nothing is saved.</p>
-      <p>The numbers come from the Mifflin-St Jeor formula, a common way to estimate energy needs. Your real plan starts with your assessment.</p>
-    </div>
-    <div class="calc">
-      <form id="calc-form" class="form" novalidate>
-        <fieldset class="field"><legend>Sex</legend><div class="chips">
-          <label><input type="radio" name="sex" value="m" checked><span>Male</span></label>
-          <label><input type="radio" name="sex" value="f"><span>Female</span></label>
-        </div></fieldset>
-        <div class="three">
-          <div class="field"><label for="c-age">Age</label><input id="c-age" name="age" type="number" inputmode="numeric" min="18" max="85" required></div>
-          <div class="field"><label for="c-h">Height (cm)</label><input id="c-h" name="height" type="number" inputmode="numeric" min="130" max="220" required></div>
-          <div class="field"><label for="c-w">Weight (kg)</label><input id="c-w" name="weight" type="number" inputmode="decimal" min="40" max="250" step="0.1" required></div>
+    <div class="appbox">
+      <figure class="phonefig" id="app">
+      <!-- Example screen drawn in HTML. Swap for a real app screenshot when ready. -->
+      <div class="device" role="img" aria-label="Example of a training day in the coaching app, with exercises, daily nutrition and weekly progress">
+        <div class="scr" aria-hidden="true">
+          <p class="hi">Today</p><p class="big">Lower body strength</p>
+          <div class="ex done"><i></i><span>Leg press<small>4 sets of 10</small></span></div>
+          <div class="ex done"><i></i><span>Split squat<small>3 sets of 8 each side</small></span></div>
+          <div class="ex"><i></i><span>Leg curl<small>3 sets of 12</small></span></div>
+          <p class="hi">Nutrition</p>
+          <div class="bar"><span>Protein</span><b style="width:72%"></b></div>
+          <div class="bar"><span>Carbs</span><b style="width:55%"></b></div>
+          <div class="bar"><span>Fats</span><b style="width:48%"></b></div>
+          <p class="hi">Sessions this week</p>
+          <div class="dots"><i class="on">Mon</i><i class="on">Wed</i><i>Fri</i></div>
         </div>
-        <div class="field"><label for="c-act">Your week</label><select id="c-act" name="activity">
-          <option value="1.2">Mostly sitting, little exercise</option>
-          <option value="1.375" selected>Training 1 to 3 times a week</option>
-          <option value="1.55">Training 3 to 5 times a week</option>
-          <option value="1.725">Hard training most days</option>
-        </select></div>
-        <fieldset class="field"><legend>Your goal</legend><div class="chips">
-          <label><input type="radio" name="aim" value="Lose fat" checked><span>Lose fat</span></label>
-          <label><input type="radio" name="aim" value="Maintain"><span>Maintain</span></label>
-          <label><input type="radio" name="aim" value="Build muscle"><span>Build muscle</span></label>
-        </div></fieldset>
-        <button class="btn solid" type="submit">Show my numbers</button>
-        <p class="err" id="calc-err" role="alert"></p>
-      </form>
-      <div class="result" id="calc-out" tabindex="-1" hidden>
-        <p class="kcal"><strong id="r-kcal"></strong> calories a day</p>
-        <div class="mac">
-          <div><strong id="r-p"></strong><span>Protein</span></div>
-          <div><strong id="r-f"></strong><span>Fats</span></div>
-          <div><strong id="r-c"></strong><span>Carbs</span></div>
-        </div>
-        <p id="r-note"></p>
-        <a class="btn white" id="r-send" href="https://wa.me/971567088638">Send these to Denis <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
-      <p class="disclaimer">An estimate for healthy adults. Speak to your doctor first if you are pregnant, breastfeeding, have a medical condition or have had an eating disorder.</p>
+      <figcaption>Example screen</figcaption>
+    </figure>
+      <div><h3>My private coaching app</h3>
+      <p>Your training, nutrition plan, food log and progress sit in one place, and I see them too. I also set challenges to keep you moving between sessions. Only my clients get access.</p></div>
+    </div>
     </div>
   </div>
 </section>
@@ -903,7 +922,7 @@ footer a:hover{color:#FF7A83}
         <h2>Choose how you train with me.</h2>
       </div>
       <div class="side">
-        <p class="lead">Your first private or semi private session is free. Every option comes with your own training and nutrition plan in my private coaching app.</p>
+        <p class="lead">Your first private or semi private session is free, and you choose a package after it. Every option includes your own training and nutrition plan.</p>
       </div>
     </div>
 
@@ -914,7 +933,7 @@ footer a:hover{color:#FF7A83}
         <button type="button" aria-pressed="false" data-mode="duo">Me and a buddy</button>
       </div>
     </div>
-    <div class="cards" id="tiers" aria-live="polite">
+    <div class="cards" id="tiers">
       <div class="card" data-n="12" data-solo="1,800" data-duo="2,700" data-per="AED 150 per session" data-duoper="Total for two. AED 1,350 each if you split it.">
         
         <h4>12 sessions</h4>
@@ -940,6 +959,7 @@ footer a:hover{color:#FF7A83}
         <a class="btn solid" href="#enquire" data-pick="Private coaching, 36 sessions">Choose 36 sessions</a>
       </div>
     </div>
+    <p class="sr" id="tier-status" role="status"></p>
     <div class="included">
       <h4>Every private package includes</h4>
       <ul>
@@ -962,12 +982,12 @@ footer a:hover{color:#FF7A83}
     <div class="plan-head">
       <div><h3>Semi private and online</h3><p>Share the session with a small group, or follow my coaching from anywhere.</p></div>
     </div>
-    <div class="cards">
+    <div class="cards two">
       <div class="card">
         <h4>Semi private</h4>
         <p class="len">3 to 5 people, 12 sessions a month</p>
         <p class="price"><small>AED</small>1,000</p>
-        <p class="per">Per person, per month</p>
+        <p class="per">Per person, per month. About AED 83 per session.</p>
         <ul>
           <li>Your own training program</li>
           <li>Your own nutrition plan</li>
@@ -977,85 +997,70 @@ footer a:hover{color:#FF7A83}
         <a class="btn" href="#enquire" data-pick="Semi private coaching">Choose semi private</a>
       </div>
       <div class="card">
-        <h4>Online, 3 months</h4>
-        <p class="len">Train anywhere</p>
-        <p class="price"><small>AED</small>500</p>
-        <p class="per">For the full 3 months</p>
+        <h4>Online coaching</h4>
+        <p class="len">You train on your own, I plan and review</p>
+        <div class="twop">
+          <p class="price"><small>AED</small>500<span>3 months</span></p>
+          <p class="price"><small>AED</small>1,000<span>6 months</span></p>
+        </div>
+        <p class="per">About AED 167 a month.</p>
         <ul>
           <li>Training plan written for you</li>
           <li>Nutrition plan and food logging</li>
           <li>Check-ins and form video reviews</li>
-          <li>Everything in my coaching app</li>
-        </ul>
-        <a class="btn" href="#enquire" data-pick="Online coaching, 3 months">Choose 3 months</a>
-      </div>
-      <div class="card">
-        <h4>Online, 6 months</h4>
-        <p class="len">Train anywhere</p>
-        <p class="price"><small>AED</small>1,000</p>
-        <p class="per">For the full 6 months</p>
-        <ul>
-          <li>Everything in 3 months</li>
-          <li>Twice the time to build the habit</li>
           <li>Plan updated as you progress</li>
-          <li>Client challenges in the app</li>
         </ul>
-        <a class="btn" href="#enquire" data-pick="Online coaching, 6 months">Choose 6 months</a>
+        <div class="twob"><a class="btn" href="#enquire" data-pick="Online coaching, 3 months">Choose 3 months</a><a class="btn" href="#enquire" data-pick="Online coaching, 6 months">Choose 6 months</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- APP -->
-<section id="app" class="section reveal">
-  <div class="wrap split">
-    <figure class="phonefig">
-      <!-- Example screen drawn in HTML. Swap for a real app screenshot when ready. -->
-      <div class="device" role="img" aria-label="Example of a training day in the coaching app, with exercises, daily nutrition and weekly progress">
-        <div class="scr" aria-hidden="true">
-          <p class="hi">Today</p><p class="big">Lower body strength</p>
-          <div class="ex done"><i></i><span>Leg press<small>4 sets of 10</small></span></div>
-          <div class="ex done"><i></i><span>Split squat<small>3 sets of 8 each side</small></span></div>
-          <div class="ex"><i></i><span>Leg curl<small>3 sets of 12</small></span></div>
-          <p class="hi">Nutrition</p>
-          <div class="bar"><span>Protein</span><b style="width:72%"></b></div>
-          <div class="bar"><span>Carbs</span><b style="width:55%"></b></div>
-          <div class="bar"><span>Fats</span><b style="width:48%"></b></div>
-          <p class="hi">Sessions this week</p>
-          <div class="dots"><i class="on">Mon</i><i class="on">Wed</i><i>Fri</i></div>
+<!-- CALCULATOR -->
+<section id="calculator" class="section reveal">
+  <div class="wrap duo">
+    <div>
+      <span class="tag">Free calculator</span>
+      <h2>How much should you eat?</h2>
+      <p class="lead">Get a starting estimate for your daily calories, protein, fats and carbs. It takes about 30 seconds and nothing is saved.</p>
+      <p>The numbers come from the Mifflin-St Jeor formula, a common way to estimate energy needs. Your real plan starts with your assessment.</p>
+    </div>
+    <div class="calc">
+      <form id="calc-form" class="form" novalidate>
+        <fieldset class="field"><legend>Sex</legend><div class="chips">
+          <label><input type="radio" name="sex" value="m" checked><span>Male</span></label>
+          <label><input type="radio" name="sex" value="f"><span>Female</span></label>
+        </div></fieldset>
+        <div class="three">
+          <div class="field"><label for="c-age">Age</label><input id="c-age" name="age" type="number" inputmode="numeric" min="18" max="85" step="any" required></div>
+          <div class="field"><label for="c-h">Height (cm)</label><input id="c-h" name="height" type="number" inputmode="decimal" min="130" max="220" step="any" required></div>
+          <div class="field"><label for="c-w">Weight (kg)</label><input id="c-w" name="weight" type="number" inputmode="decimal" min="40" max="250" step="any" required></div>
         </div>
+        <div class="field"><label for="c-act">Your week</label><select id="c-act" name="activity">
+          <option value="1.2">Mostly sitting, little exercise</option>
+          <option value="1.375" selected>Training 1 to 3 times a week</option>
+          <option value="1.55">Training 3 to 5 times a week</option>
+          <option value="1.725">Hard training most days</option>
+        </select></div>
+        <fieldset class="field"><legend>Your goal</legend><div class="chips">
+          <label><input type="radio" name="aim" value="Lose fat" checked><span>Lose fat</span></label>
+          <label><input type="radio" name="aim" value="Maintain"><span>Maintain</span></label>
+          <label><input type="radio" name="aim" value="Build muscle"><span>Build muscle</span></label>
+        </div></fieldset>
+        <button class="btn solid" type="submit">Show my numbers</button>
+        <p class="err" id="calc-err" role="alert"></p>
+      </form>
+      <div class="result" id="calc-out" tabindex="-1" hidden>
+        <div id="r-nums"><p class="kcal"><strong id="r-kcal"></strong> calories a day</p>
+        <div class="mac">
+          <div><strong id="r-p"></strong><span>Protein</span></div>
+          <div><strong id="r-f"></strong><span>Fats</span></div>
+          <div><strong id="r-c"></strong><span>Carbs</span></div>
+        </div></div>
+        <p id="r-note"></p>
+        <a class="btn white" id="r-send" href="https://wa.me/971567088638"><span id="r-label">Send me these numbers</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
-      <figcaption>Example screen</figcaption>
-    </figure>
-    <div>
-      <span class="tag">My private coaching app</span>
-      <h2>Your whole plan, in your pocket.</h2>
-      <p class="lead">Only my clients get access. Your training, your food and your progress sit in one place, and I see them too.</p>
-      <div class="feats">
-        <div><h3>Training</h3><p>Every session laid out with exercises, sets and reps.</p></div>
-        <div><h3>Nutrition</h3><p>Your nutrition plan and food log, with feedback from me.</p></div>
-        <div><h3>Progress</h3><p>More than 10 metrics tracked over time.</p></div>
-        <div><h3>Challenges</h3><p>Targets I set to keep you moving between sessions.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COACH -->
-<section id="coach" class="section bg-white reveal">
-  <div class="wrap split">
-    <img class="portrait" src="images/coach-denis-800.webp" srcset="images/coach-denis-480.webp 480w, images/coach-denis-800.webp 800w" sizes="(min-width:900px) 45vw, 90vw" width="800" height="1000" alt="Coach Denis in the gym" loading="lazy" decoding="async">
-    <div>
-      <span class="tag">Your coach</span>
-      <h2>Hi, I'm Denis.</h2>
-      <p class="lead">I'm a REPs UAE registered personal trainer based in Dubai, with five years of experience.</p>
-      <p>I work alone. I write every plan, coach every session and review every check-in myself, so I keep my client list small. You will never be passed to someone who doesn't know your history.</p>
-      <p>Most people I meet have trained before and lost the habit to work, traffic or family life. We start from where you are today and build from there.</p>
-      <div class="creds">
-        <span>REPs UAE registered</span>
-        <span>5 years experience</span>
-        <span>Dubai based</span>
-      </div>
+      <p class="disclaimer">An estimate for healthy adults. Speak to your doctor first if you are pregnant, breastfeeding, have a medical condition or have had an eating disorder.</p>
     </div>
   </div>
 </section>
@@ -1071,28 +1076,6 @@ footer a:hover{color:#FF7A83}
       <div class="review todo"><div class="stars">★★★★★</div><p>[Paste a real client review here]</p><p class="who">[Client name]</p></div>
       <div class="review todo"><div class="stars">★★★★★</div><p>[Paste a real client review here]</p><p class="who">[Client name]</p></div>
       <div class="review todo"><div class="stars">★★★★★</div><p>[Paste a real client review here]</p><p class="who">[Client name]</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHERE -->
-<section id="where" class="section reveal">
-  <div class="wrap">
-    <div class="duo">
-      <div>
-        <span class="tag">Where we train</span>
-        <h2 class="caps">In Dubai<br>or anywhere</h2>
-      </div>
-      <div class="side">
-        <p class="lead">Tell me where you live and I'll suggest the easiest place to train, so traffic is never the reason you skip a session.</p>
-      </div>
-    </div>
-    <div class="where">
-      <img class="gym" src="images/gym-dubai-1206.webp" srcset="images/gym-dubai-480.webp 480w, images/gym-dubai-800.webp 800w, images/gym-dubai-1206.webp 1206w" sizes="(min-width:900px) 60vw, 90vw" width="1206" height="650" alt="Coach Denis training in a Dubai gym" loading="lazy" decoding="async">
-      <div class="places">
-        <div class="place"><h3>In person, Dubai</h3><p>At your home gym or a gym nearby. Private, buddy and semi private sessions.</p></div>
-        <div class="place"><h3>Online, worldwide</h3><p>Your full plan in my coaching app, with check-ins and form reviews from me.</p></div>
-      </div>
     </div>
   </div>
 </section>
@@ -1156,24 +1139,27 @@ footer a:hover{color:#FF7A83}
   <div class="wrap duo">
     <div>
       <span class="tag light">Start here</span>
-      <h2>Book your free first session.</h2>
-      <p class="lead">Fill this in and WhatsApp opens with your message ready to send. I reply to you personally.</p>
+      <h2 id="enq-title">Book your free first session.</h2>
+      <p class="lead" id="enq-lead">We talk about your goal, I look at how you move, and you decide afterwards if you want to continue.</p>
+      <p>Fill this in and WhatsApp opens with your message ready to send. I reply to you personally.</p>
       <p>Prefer to call? <a href="tel:+971567088638"><strong>+971 56 708 8638</strong></a><br>Call or WhatsApp.</p>
     </div>
     <form class="form" id="enquiry-form" novalidate>
       <div class="frow">
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-err"></div>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="f-err"><p class="err" id="f-err" role="alert"></p></div>
         <div class="field"><label for="f-area">Your area</label><input id="f-area" name="area" placeholder="For example JLT, or your country"></div>
       </div>
       <fieldset class="field">
         <legend>Your main goal</legend>
         <div class="chips">
-          <label><input type="radio" name="goal" value="Lose fat" checked><span>Lose fat</span></label>
+          <label><input type="radio" name="goal" value="Lose fat"><span>Lose fat</span></label>
           <label><input type="radio" name="goal" value="Build muscle"><span>Build muscle</span></label>
           <label><input type="radio" name="goal" value="Get stronger"><span>Get stronger</span></label>
           <label><input type="radio" name="goal" value="Improve health"><span>Improve health</span></label>
         </div>
       </fieldset>
+      <div class="field"><label for="f-when">Best days and times</label><input id="f-when" name="when" placeholder="For example weekday mornings"></div>
+      <details class="more" id="f-more"><summary>Add more details (optional)</summary><div class="form">
       <div class="field">
         <label for="f-plan">I'm interested in</label>
         <select id="f-plan" name="plan">
@@ -1190,9 +1176,9 @@ footer a:hover{color:#FF7A83}
           <option>Online coaching, 6 months</option>
         </select>
       </div>
-      <div class="field"><label for="f-msg">Anything I should know?</label><textarea id="f-msg" name="msg" placeholder="Training history, injuries, your schedule"></textarea></div>
-      <p class="err" id="f-err" role="alert"></p>
-      <button class="btn solid" type="submit">Open WhatsApp <span class="arr" aria-hidden="true">&rarr;</span></button>
+      <div class="field"><label for="f-msg">Anything I should know?</label><textarea id="f-msg" name="msg" placeholder="Training history or injuries"></textarea></div>
+      </div></details>
+      <button class="btn solid" type="submit">Book on WhatsApp <span class="arr" aria-hidden="true">&rarr;</span></button>
       <p class="small">This website does not store your details. They only go into the WhatsApp message you send.</p>
     </form>
   </div>
@@ -1220,7 +1206,8 @@ footer a:hover{color:#FF7A83}
       <div>
         <h5>About</h5>
         <ul>
-          <li><a href="#method">My method</a></li>
+          <li><a href="#coach">About Denis</a></li>
+          <li><a href="#week">How it works</a></li>
           <li><a href="#calculator">Calculator</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -1273,9 +1260,18 @@ footer a:hover{color:#FF7A83}
   var f=document.getElementById('enquiry-form');
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-pick],[data-goal]'); if(!a)return;
-    if(a.dataset.pick) f.elements.plan.value=a.dataset.pick;
+    if(a.dataset.pick){f.elements.plan.value=a.dataset.pick;document.getElementById('f-more').open=true;planText();}
     if(a.dataset.goal){var r=f.querySelector('input[name=goal][value="'+a.dataset.goal+'"]');if(r)r.checked=true;}
   });
+
+  // only in-person sessions start with a free one, so the heading and button follow the plan
+  function online(){return f.elements.plan.value.indexOf('Online')===0;}
+  function planText(){
+    var o=online();
+    document.getElementById('enq-title').textContent=o?'Start online coaching.':'Book your free first session.';
+    document.getElementById('enq-lead').textContent=o?'I write your training and nutrition plan, review your check-ins and form videos, and update the plan as you go.':'We talk about your goal, I look at how you move, and you decide afterwards if you want to continue.';
+  }
+  f.elements.plan.addEventListener('change',planText);
 
   // solo or buddy prices
   var tg=document.getElementById('buddy-toggle'); tg.hidden=false;
@@ -1288,6 +1284,7 @@ footer a:hover{color:#FF7A83}
       c.querySelector('.per').textContent=duo?c.dataset.duoper:c.dataset.per;
       c.querySelector('[data-pick]').dataset.pick=(duo?'Buddy package, ':'Private coaching, ')+c.dataset.n+' sessions';
     });
+    document.getElementById('tier-status').textContent=duo?'Showing prices for two people':'Showing prices for one person';
   });
 
   // calorie and macro estimate (Mifflin-St Jeor)
@@ -1299,19 +1296,30 @@ footer a:hover{color:#FF7A83}
     if(bad){out.hidden=true;cerr.textContent='Please check your '+bad.name+'. It should be between '+bad.min+' and '+bad.max+'.';bad.focus();return;}
     var male=cf.elements.sex.value==='m', w=+cf.elements.weight.value, h=+cf.elements.height.value, aim=cf.elements.aim.value, m2=h*h/10000;
     var keep=(10*w+6.25*h-5*cf.elements.age.value+(male?5:-161))*cf.elements.activity.value, floor=male?1500:1200;
-    var note='Use this as a starting point for two weeks, then adjust to what the scale and your energy tell you.', kcal=keep;
-    if(aim==='Lose fat'){
-      if(w/m2<20){note='You are already light for your height, so this shows calories to maintain your weight. Building strength is a better goal for you right now.';}
-      else{kcal=Math.max(keep*0.8,Math.min(floor,keep));}
+    var bmi=w/m2, note='Use this as a starting point for two weeks, then adjust to what the scale and your energy tell you.', kcal=keep, stop='';
+    if(bmi<18.5){stop='Your weight is low for your height. Please speak to your doctor before you change how you eat.';}
+    else if(aim==='Lose fat'){
+      if(bmi<20){note='You are already light for your height, so this shows calories to maintain your weight. Building strength is a better goal for you right now.';}
+      else{
+        kcal=keep*0.8;
+        if(kcal<floor&&keep>=floor+100){kcal=floor;note='I kept this at a sensible minimum, so your progress will be steady. '+note;}
+      }
     }else if(aim==='Build muscle'){kcal=keep*1.08;}
     kcal=Math.round(kcal/10)*10;
-    var p=Math.round(1.8*Math.min(w,27*m2)), fat=Math.round(kcal*0.28/9), c=Math.max(0,Math.round((kcal-p*4-fat*9)/4));
-    document.getElementById('r-kcal').textContent=kcal.toLocaleString('en-US');
-    document.getElementById('r-p').textContent=p+'g';
-    document.getElementById('r-f').textContent=fat+'g';
-    document.getElementById('r-c').textContent=c+'g';
-    document.getElementById('r-note').textContent=note;
-    document.getElementById('r-send').href=WA+encodeURIComponent('Hi Denis, I used the calculator on your website.\nGoal: '+aim+'\nEstimate: '+kcal+' calories, '+p+'g protein, '+fat+'g fats, '+c+'g carbs.\nCan you help me turn this into a plan?');
+    if(!stop&&(kcal<floor||kcal>4500)) stop='Your numbers need a closer look than a calculator can give. Message me and we will go through them together.';
+    var send=document.getElementById('r-send');
+    document.getElementById('r-nums').hidden=!!stop;
+    document.getElementById('r-note').textContent=stop||note;
+    document.getElementById('r-label').textContent=stop?'Message me':'Send me these numbers';
+    if(stop){send.href=WA+encodeURIComponent("Hi Denis, I used the calculator on your website and I'd like your help with my nutrition.\nGoal: "+aim);}
+    else{
+      var p=Math.round(1.8*Math.min(w,27*m2)), fat=Math.round(kcal*0.28/9), c=Math.max(0,Math.round((kcal-p*4-fat*9)/4));
+      document.getElementById('r-kcal').textContent=kcal.toLocaleString('en-US');
+      document.getElementById('r-p').textContent=p+'g';
+      document.getElementById('r-f').textContent=fat+'g';
+      document.getElementById('r-c').textContent=c+'g';
+      send.href=WA+encodeURIComponent("Hi Denis, I used the calculator on your website.\nGoal: "+aim+'\nEstimate: '+kcal+' calories, '+p+'g protein, '+fat+'g fats, '+c+"g carbs.\nI'd like to talk about coaching.");
+    }
     out.hidden=false; out.focus({preventScroll:true}); out.scrollIntoView({block:'nearest'});
   });
 
@@ -1323,9 +1331,11 @@ footer a:hover{color:#FF7A83}
     ferr.textContent=name?'':'Please add your name so I know who is writing.';
     el.name.setAttribute('aria-invalid',!name);
     if(!name){el.name.focus();return;}
-    var lines=["Hi Denis, I'd like to book my first session.",'Name: '+name];
+    var lines=[online()?"Hi Denis, I'd like to start online coaching.":"Hi Denis, I'd like to book my free first session.",'Name: '+name];
     if(area) lines.push('Area: '+area);
-    lines.push('Goal: '+el.goal.value,'Interested in: '+el.plan.value);
+    if(el.goal.value) lines.push('Goal: '+el.goal.value);
+    if(el.when.value.trim()) lines.push('Best times: '+el.when.value.trim());
+    if(el.plan.selectedIndex) lines.push('Interested in: '+el.plan.value);
     if(msg) lines.push('About me: '+msg);
     location.href=WA+encodeURIComponent(lines.join('\n'));
   });
