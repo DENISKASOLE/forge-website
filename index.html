@@ -67,6 +67,8 @@ section{padding:64px 0}
 .lead{font-size:1.1875rem;margin-top:18px;max-width:40rem}
 
 /* how it works */
+#how{margin-top:64px}
+#clients:not([hidden])+#train{padding-top:0}
 .how{margin-top:28px;display:grid}
 .way{background:#fff;padding:24px 18px 6px}
 .way h3,.semi h3{font-size:1.75rem;letter-spacing:-.025em;line-height:1.1}
@@ -86,16 +88,12 @@ section{padding:64px 0}
 .cards{margin-top:28px;display:grid;gap:18px}
 .card{border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover}
-@media (min-width:760px){.card .list{flex:1;display:flex;flex-direction:column;margin-bottom:22px}.card .list li{flex:1;display:flex;align-items:center}}
 .card .in{padding:24px 22px 22px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:1.625rem}
 .card p{margin-top:8px}
 .card .offer{font-size:1.25rem;font-weight:800;margin-top:16px}
 .card .btn{margin-top:20px}
 .card .push{margin-top:auto}
-.card.black{background:var(--black);color:#fff}
-.list{margin-top:18px;border-top:2px solid #fff}
-.list li{padding:14px 0;border-bottom:1px solid #4a4a4a}
 .group{margin-top:20px;font-weight:600}
 
 .me{display:grid;gap:26px}
@@ -154,7 +152,13 @@ footer a{text-underline-offset:4px}
   .online{grid-area:1/2/2/3}
   .semi{grid-area:2/1/3/3;border-radius:22px;padding:28px 30px;display:grid;grid-template-columns:1fr 1.6fr;gap:30px;align-items:center}
   .semi p{margin:0}
-  .cards{grid-template-columns:1fr 1fr}
+  .wide{flex-direction:row}
+  .wide img{width:46%;flex:none}
+  .wide .in{justify-content:center;padding:44px}
+  .wide h3{font-size:2.25rem}
+  .wide .push{margin-top:12px}
+  .wide .btn{max-width:320px}
+  #how{margin-top:96px}
   .me{grid-template-columns:400px 1fr;gap:56px;align-items:center}
   .bar{display:none}
   footer{padding-bottom:40px}
@@ -207,7 +211,7 @@ footer a{text-underline-offset:4px}
   <div class="wrap">
     <h2>Pick how you train</h2>
     <div class="cards">
-      <article class="card">
+      <article class="card wide">
         <img src="/images/coach-denis-client-squat-machine-dubai-800.webp" srcset="/images/coach-denis-client-squat-machine-dubai-480.webp 480w, /images/coach-denis-client-squat-machine-dubai-800.webp 800w, /images/coach-denis-client-squat-machine-dubai-1200.webp 1200w, /images/coach-denis-client-squat-machine-dubai-1600.webp 1600w" sizes="(min-width:760px) 520px, 92vw" width="1600" height="2001" loading="lazy" alt="Coach Denis steadying the shoulder pad while a client pushes through a squat">
         <div class="in">
           <h3>With me in Dubai</h3>
@@ -216,25 +220,52 @@ footer a{text-underline-offset:4px}
           <div class="push"><a class="btn" href="https://wa.me/971567088638?text=Hi%20Denis%2C%20I%27d%20like%20to%20book%20a%20call%20about%20training%20in%20Dubai.">Book a call</a></div>
         </div>
       </article>
-      <article class="card black dark">
-        <div class="in">
-          <h3>Online, anywhere</h3>
-          <p>You train where you are. I write the plan and check your work.</p>
-          <ul class="list">
-            <li>Your own training and nutrition plan</li>
-            <li>Weekly check-ins with me</li>
-            <li>Feedback on your form videos</li>
-            <li>My private coaching app</li>
+    </div>
+    <div id="how">
+      <h2>How it works</h2>
+      <p class="lead">Book a call and tell me your goal. Then it goes like this.</p>
+      <div class="how">
+        <article class="way in-person">
+          <h3>In person, <span>in Dubai</span></h3>
+          <ul>
+            <li><h4>Day 1</h4><p><b>I assess</b> your strength, mobility, posture and old injuries, then build your <b>training and nutrition plan.</b></p></li>
+            <li><h4>3x a week</h4><p><b>Hands-on, one on one form coaching</b> at times that fit your work, family and travel.</p></li>
+            <li><h4>Every day</h4><p>Follow your <b>nutrition plan</b>, brunches included. Log meals in <b>my private coaching app</b> and get my feedback.</p></li>
+            <li><h4>Every week</h4><p><b>Check in with me.</b> I review 10+ progress metrics and adjust your plan.</p></li>
+            <li><h4>Anytime</h4><p><b>I keep you accountable</b> to stay on track with your meals, training and goals.</p></li>
           </ul>
-          <div class="push"><a class="btn" href="https://wa.me/971567088638?text=Hi%20Denis%2C%20I%27d%20like%20to%20book%20a%20call%20about%20online%20coaching.">Book a call</a></div>
-        </div>
-      </article>
+        </article>
+        <aside class="semi dark">
+          <h3>Semi private <span>3 to 5 people</span></h3>
+          <p><b>Your own training program. Your own nutrition plan.</b> I assess you one on one, then you train together. Your weights, reps and exercises are set for you.</p>
+        </aside>
+        <article class="way online">
+          <h3>Online, <span>anywhere</span></h3>
+          <ul>
+            <li><h4>Day 1</h4><p><b>You send me videos of your lifts.</b> I check how you move, then build your <b>training and nutrition plan.</b></p></li>
+            <li><h4>3x a week</h4><p><b>Train where you are.</b> Send me your form videos and I fix your form.</p></li>
+            <li><h4>Every day</h4><p>Follow your <b>nutrition plan</b>, brunches included. Log meals in <b>my private coaching app</b> and get my feedback.</p></li>
+            <li><h4>Every week</h4><p><b>Check in with me.</b> I review 10+ progress metrics and adjust your plan.</p></li>
+            <li><h4>Anytime</h4><p><b>I keep you accountable</b> to stay on track with your meals, training and goals.</p></li>
+          </ul>
+        </article>
+      </div>
     </div>
     <p class="group">Training with a partner or a small group? Ask me on the call.</p>
   </div>
 </section>
 
 <section>
+  <div class="wrap">
+    <h2>Before you ask</h2>
+    <details><summary>I'm a beginner. Is that OK?</summary><p>Yes. The first weeks are about learning the lifts at a weight you can control.</p></details>
+    <details><summary>I have an old injury. Can I still train?</summary><p>Often, yes. Tell me on the call and I'll plan around it. If you need a doctor's OK first, I'll say so.</p></details>
+    <details><summary>How much time does it take?</summary><p>Three sessions a week, about an hour each.</p></details>
+    <details><summary>Do I have to give up food I like?</summary><p>No. Your plan is built around what you already eat. You log your meals and I help you adjust.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0" id="me">
   <div class="wrap me">
     <img src="/images/coach-denis-personal-trainer-dubai-800.webp" srcset="/images/coach-denis-personal-trainer-dubai-480.webp 480w, /images/coach-denis-personal-trainer-dubai-800.webp 800w" sizes="(min-width:760px) 400px, 92vw" width="800" height="1000" loading="lazy" alt="Coach Denis, personal trainer in Dubai">
     <div>
@@ -242,49 +273,6 @@ footer a{text-underline-offset:4px}
       <p>I'm a REPs UAE registered personal trainer in Dubai, and I work alone.</p>
       <p>I write every plan, coach every session and read every check-in myself. The person you speak to on the call is the person who coaches you.</p>
     </div>
-  </div>
-</section>
-
-<section style="padding-top:0" id="how">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <p class="lead">Book a call and tell me your goal. Then it goes like this.</p>
-    <div class="how">
-      <article class="way in-person">
-        <h3>In person, <span>in Dubai</span></h3>
-        <ul>
-          <li><h4>Day 1</h4><p><b>I assess</b> your strength, mobility, posture and old injuries, then build your <b>training and nutrition plan.</b></p></li>
-          <li><h4>3x a week</h4><p><b>Hands-on, one on one form coaching</b> at times that fit your work, family and travel.</p></li>
-          <li><h4>Every day</h4><p>Follow your <b>nutrition plan</b>, brunches included. Log meals in <b>my private coaching app</b> and get my feedback.</p></li>
-          <li><h4>Every week</h4><p><b>Check in with me.</b> I review 10+ progress metrics and adjust your plan.</p></li>
-          <li><h4>Anytime</h4><p><b>I keep you accountable</b> to stay on track with your meals, training and goals.</p></li>
-        </ul>
-      </article>
-      <aside class="semi dark">
-        <h3>Semi private <span>3 to 5 people</span></h3>
-        <p><b>Your own training program. Your own nutrition plan.</b> I assess you one on one, then you train together. Your weights, reps and exercises are set for you.</p>
-      </aside>
-      <article class="way online">
-        <h3>Online, <span>anywhere</span></h3>
-        <ul>
-          <li><h4>Day 1</h4><p><b>You send me videos of your lifts.</b> I check how you move, then build your <b>training and nutrition plan.</b></p></li>
-          <li><h4>3x a week</h4><p><b>Train where you are.</b> Send me your form videos and I fix your form.</p></li>
-          <li><h4>Every day</h4><p>Follow your <b>nutrition plan</b>, brunches included. Log meals in <b>my private coaching app</b> and get my feedback.</p></li>
-          <li><h4>Every week</h4><p><b>Check in with me.</b> I review 10+ progress metrics and adjust your plan.</p></li>
-          <li><h4>Anytime</h4><p><b>I keep you accountable</b> to stay on track with your meals, training and goals.</p></li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <h2>Before you ask</h2>
-    <details><summary>I'm a beginner. Is that OK?</summary><p>Yes. The first weeks are about learning the lifts at a weight you can control.</p></details>
-    <details><summary>I have an old injury. Can I still train?</summary><p>Often, yes. Tell me on the call and I'll plan around it. If you need a doctor's OK first, I'll say so.</p></details>
-    <details><summary>How much time does it take?</summary><p>Three sessions a week, about an hour each.</p></details>
-    <details><summary>Do I have to give up food I like?</summary><p>No. Your plan is built around what you already eat. You log your meals and I help you adjust.</p></details>
   </div>
 </section>
 
