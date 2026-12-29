@@ -45,3 +45,4 @@ body{background:#f7f3ec!important;color:#171512!important}
 section{background:transparent}
 p{color:inherit}
 .review-grid{display:grid;gap:14px;margin-top:20px}.review-grid article{background:#fff;border:1px solid #e7dfd2;border-radius:18px;padding:20px}.review-grid p:first-child{color:#C8102E;letter-spacing:2px}
+.social-icons{display:flex;gap:22px;align-items:center}.social-icons a{color:#fff;text-decoration:none}
