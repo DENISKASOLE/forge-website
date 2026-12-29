@@ -41,3 +41,6 @@ details{background:#fff;border:1px solid #e7dfd2;border-radius:18px;padding:20px
 .reveal{opacity:1!important;transform:none!important}
 section p,section li{opacity:1!important}
 .dark p,.dark li,[style*="background:#0"] p{color:#f2eadc!important}
+body{background:#f7f3ec!important;color:#171512!important}
+section{background:transparent}
+p{color:inherit}
