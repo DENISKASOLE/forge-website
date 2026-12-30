@@ -1,8 +1,8 @@
 /* Forge premium details: portable layer, no copy/pricing changes */
 @view-transition{navigation:auto}
 :root{--ink:#141310;--cream:#f6f1e7;--paper:#fffdf8;--red:#c8102e;--muted:#6b665c;--radius:28px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--ink)}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.03em;line-height:.98;margin:0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Archivo',Arial,sans-serif;color:var(--ink);background:var(--ink)}
+h1,h2,h3{font-family:'Archivo',Arial,sans-serif;letter-spacing:-.03em;line-height:.98;margin:0}
 p{line-height:1.6;color:#3d3a34}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:800;color:var(--red)}
 /* 1 section transitions: each section rises as rounded card over previous */
 .section{position:relative;background:var(--cream);border-radius:var(--radius) var(--radius) 0 0;margin-top:-26px;padding:72px 22px 84px;box-shadow:0 -18px 50px rgba(0,0,0,.18)}
