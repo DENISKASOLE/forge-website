@@ -11,3 +11,9 @@ const rail=document.querySelector('.showcase'),bar=document.querySelector('.prog
 if(rail&&bar)rail.addEventListener('scroll',()=>{const max=rail.scrollWidth-rail.clientWidth;bar.style.width=(25+(max?rail.scrollLeft/max*75:0))+'%'},{passive:true});
 // 2 page transition for internal links only, WhatsApp untouched
 document.querySelectorAll('a[href^="/"]').forEach(a=>a.addEventListener('click',e=>{if(reduced)return;e.preventDefault();document.querySelector('.page-wipe')?.classList.add('go');setTimeout(()=>location.href=a.href,560)}));
+// Google reviews: one dot per review, dots follow the swipe, tap a dot to jump to that review
+(()=>{const row=document.querySelector('.review-grid'),dots=document.querySelector('.dots');if(!row||!dots)return;
+const cards=[...row.children],at=i=>Math.min(cards[i].offsetLeft-cards[0].offsetLeft,row.scrollWidth-row.clientWidth);
+const btns=cards.map((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Show review ${i+1} of ${cards.length}`);b.addEventListener('click',()=>row.scrollTo({left:at(i),behavior:reduced?'auto':'smooth'}));dots.append(b);return b});
+const mark=()=>{let n=0;cards.forEach((c,i)=>{if(Math.abs(at(i)-row.scrollLeft)<Math.abs(at(n)-row.scrollLeft))n=i});btns.forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+row.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()})();
