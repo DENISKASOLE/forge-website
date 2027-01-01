@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone sizes test</title>
+<style>body{margin:0;background:#888;display:flex;gap:10px;padding:8px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}pre{white-space:pre-wrap;font:12px monospace;width:250px;margin:0}</style>
+<script>
+// Private preview only. v = a list of "width|what to show|offset", h = height, p = page
+const q=new URLSearchParams(location.search),p=q.get('p')||'/',h=+(q.get('h')||760),log=document.createElement('pre'),say=t=>log.textContent+=t+'\n',wait=ms=>new Promise(r=>setTimeout(r,ms));
+setTimeout(async()=>{
+ const vs=(q.get('v')||'360|0,393|0,430|0').split(',').map(x=>x.split('|')),fr=vs.map(v=>{const f=document.createElement('iframe');f.width=v[0];f.height=h;document.body.append(f);return f});document.body.append(log);
+ await Promise.all(fr.map(async(f,n)=>{
+  const [W,to,off]=vs[n];f.src=p;await new Promise(r=>f.onload=r);const w=f.contentWindow,d=w.document;
+  const c=d.createElement('style');c.textContent='html,dialog{scrollbar-width:none}html{scroll-behavior:auto!important}';d.head.append(c);
+  w.addEventListener('error',e=>say(W+' ERROR '+(e.message||e.target.src)),true);
+  d.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.all([...d.images].map(i=>i.decode().catch(()=>say(W+' broken '+i.src))));
+  const seen=e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&w.getComputedStyle(e).visibility!=='hidden'};
+  const over=()=>[...d.querySelectorAll('body *')].filter(e=>seen(e)&&(e.getBoundingClientRect().right>w.innerWidth+1||e.getBoundingClientRect().left<-1)&&!e.closest('.rail,.trio,.skip')).map(e=>e.tagName+'.'+e.className);
+  let o=over(),m=W+': '+d.documentElement.scrollWidth+'/'+w.innerWidth+' tall '+d.documentElement.scrollHeight;if(o.length)m+=' OVER '+o.slice(0,4);
+  d.querySelectorAll('img').forEach(i=>{if(i.naturalWidth&&w.getComputedStyle(i).objectFit==='fill'&&Math.abs(i.offsetWidth/i.offsetHeight-i.naturalWidth/i.naturalHeight)>.02)m+=' STRETCHED '+i.currentSrc.split('/').pop()});
+  const low=[...d.querySelectorAll('a,button,summary,.opts label')].filter(e=>seen(e)&&e.getBoundingClientRect().height<34&&!e.matches('li a,.skip')).map(e=>e.textContent.trim().slice(0,16)+' '+Math.round(e.getBoundingClientRect().height));if(low.length)m+=' LOW '+low;
+  say(m);
+  const t=d.getElementById('trio');
+  if(to==='sheet'||to==='sheetend'){d.querySelector('.go').click();await wait(150);const s=d.getElementById('d');o=over();say(W+' sheet '+s.open+' '+s.scrollWidth+'/'+s.clientWidth+(o.length?' OVER '+o.slice(0,4):''));
+   [2,2,1,0,3].forEach((k,i)=>d.querySelectorAll('#f fieldset')[i].querySelectorAll('input')[k].click());if(n===0)say(decodeURIComponent(d.getElementById('send').href));if(to==='sheetend')s.scrollTop=9999}
+  else if(+to||to==='0')w.scrollTo(0,+to);
+  else if(to==='end')w.scrollTo(0,1e6);
+  else{const e=d.querySelector(to.replace(/\d$/,''));if(!e)say('no '+to);else{w.scrollTo(0,e.getBoundingClientRect().top+w.scrollY-(+off||0));const k=to.match(/trio(\d)$/);if(k&&t)t.querySelectorAll('label')[+k[1]].click()}}
+ }));say("finished")},3600);
+</script>
